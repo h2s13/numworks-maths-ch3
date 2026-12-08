@@ -3,7 +3,7 @@ CC = arm-none-eabi-gcc
 NWLINK = npx --yes nwlink@0.0.19
 
 CFLAGS = $(shell $(NWLINK) eadk-cflags) -Os -Wall -Wextra -std=c11
-LDFLAGS = -Wl,--relocatable -nostartfiles --specs=nano.specs --specs=nosys.specs -lm
+LDFLAGS = -Wl,--relocatable -nostartfiles --specs=nano.specs -lm -lc
 
 SRCS = src/main.c src/ui.c src/stats.c src/lessons.c
 OBJS = $(patsubst src/%.c,target/%.o,$(SRCS))
