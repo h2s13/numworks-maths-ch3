@@ -2,7 +2,7 @@ Q ?= @
 CC = arm-none-eabi-gcc
 NWLINK = npx --yes nwlink@0.0.19
 
-CFLAGS = $(shell $(NWLINK) eadk-cflags) -Os -Wall -Wextra -std=c11
+CFLAGS = -mcpu=cortex-m7 -mthumb -mfpu=fpv5-sp-d16 -mfloat-abi=hard -Os -Wall -Wextra -std=c11
 LDFLAGS = -Wl,--relocatable -nostartfiles --specs=nano.specs -lm -lc
 
 SRCS = src/main.c src/ui.c src/stats.c src/lessons.c
